@@ -1,0 +1,16 @@
+{
+  "features": {
+    "n_tokens_title": 9,
+    "n_tokens_content": 650,
+    "num_hrefs": 14,
+    "num_self_hrefs": 4,
+    "num_imgs": 5,
+    "num_videos": 1,
+    "num_keywords": 8,
+    "global_subjectivity": 0.48,
+    "title_subjectivity": 0.40,
+    "abs_title_sentiment_polarity": 0.25,
+    "data_channel_is_socmed": 1,
+    "is_weekend": 1
+  }
+}

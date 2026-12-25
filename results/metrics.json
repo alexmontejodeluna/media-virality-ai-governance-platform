@@ -1,0 +1,1287 @@
+{
+  "seed": 2026,
+  "dataset_name": "UCI #332 Online News Popularity (Fernandes et al., 2015)",
+  "dataset_doi": "10.24432/C5NS3V",
+  "zip_sha256": "dba2ae526f62ccef6f2f8efb53b0268319f4d0d2719bb98d88958cfe31d58a22",
+  "synthetic_rows": 0,
+  "runtime_seconds": 43.2,
+  "n_bronze_rows": 39644,
+  "n_quarantined_scrape": 1182,
+  "n_silver_clean": 38462,
+  "viral_threshold_shares": 3400,
+  "split_counts": {
+    "cal": {
+      "n": 7679,
+      "n_viral": 1482,
+      "viral_rate_pct": 19.3
+    },
+    "test": {
+      "n": 7655,
+      "n_viral": 1237,
+      "viral_rate_pct": 16.16
+    },
+    "train": {
+      "n": 23128,
+      "n_viral": 5027,
+      "viral_rate_pct": 21.74
+    }
+  },
+  "desk_summary": [
+    {
+      "editorial_desk": "World",
+      "n_articles": 8168,
+      "n_viral": 934,
+      "viral_rate_pct": 11.43,
+      "avg_shares": 2244.1
+    },
+    {
+      "editorial_desk": "Tech",
+      "n_articles": 7325,
+      "n_viral": 1598,
+      "viral_rate_pct": 21.82,
+      "avg_shares": 3069.5
+    },
+    {
+      "editorial_desk": "Entertainment",
+      "n_articles": 6855,
+      "n_viral": 1120,
+      "viral_rate_pct": 16.34,
+      "avg_shares": 2970.1
+    },
+    {
+      "editorial_desk": "Business",
+      "n_articles": 6235,
+      "n_viral": 1039,
+      "viral_rate_pct": 16.66,
+      "avg_shares": 3064.7
+    },
+    {
+      "editorial_desk": "Other",
+      "n_articles": 5491,
+      "n_viral": 1872,
+      "viral_rate_pct": 34.09,
+      "avg_shares": 5970.1
+    },
+    {
+      "editorial_desk": "Social Media",
+      "n_articles": 2311,
+      "n_viral": 684,
+      "viral_rate_pct": 29.6,
+      "avg_shares": 3631.7
+    },
+    {
+      "editorial_desk": "Lifestyle",
+      "n_articles": 2077,
+      "n_viral": 499,
+      "viral_rate_pct": 24.03,
+      "avg_shares": 3656.7
+    }
+  ],
+  "sql_assertions": [
+    {
+      "assertion": "bronze_rows_39644",
+      "passed": true,
+      "observed": 39644
+    },
+    {
+      "assertion": "quarantine_scrape_errors_gt_1180",
+      "passed": true,
+      "observed": 1182
+    },
+    {
+      "assertion": "silver_plus_quarantine_equals_bronze",
+      "passed": true,
+      "observed": "38462+1182=39644"
+    },
+    {
+      "assertion": "zero_duplicate_urls",
+      "passed": true,
+      "observed": 0
+    },
+    {
+      "assertion": "chronological_train_older_than_cal",
+      "passed": true,
+      "observed": "273.0>272.0"
+    },
+    {
+      "assertion": "chronological_cal_older_than_test",
+      "passed": true,
+      "observed": "140.0>139.0"
+    },
+    {
+      "assertion": "seven_editorial_desks_populated",
+      "passed": true,
+      "observed": 7
+    },
+    {
+      "assertion": "viral_threshold_3400_exact",
+      "passed": true,
+      "observed": 0
+    }
+  ],
+  "models_summary": [
+    {
+      "model": "clickbait_sentiment_rule",
+      "label_es": "Regla Clickbait / Sentimiento",
+      "roc_auc": 0.5523,
+      "pr_auc": 0.1919,
+      "brier": 0.1379,
+      "ece": 0.0553,
+      "log_loss": 0.4498,
+      "precision": 0.194,
+      "recall": 0.2417,
+      "fpr": 0.1935,
+      "f1": 0.2153,
+      "selection_rate": 0.2013,
+      "threshold": 0.2409,
+      "tp": 299,
+      "fn": 938,
+      "fp": 1242,
+      "tn": 5176
+    },
+    {
+      "model": "prepublish_irls_clean",
+      "label_es": "IRLS L2 (29 pre-pub limpios)",
+      "roc_auc": 0.6701,
+      "pr_auc": 0.2832,
+      "brier": 0.1286,
+      "ece": 0.0181,
+      "log_loss": 0.4182,
+      "precision": 0.324,
+      "recall": 0.3088,
+      "fpr": 0.1242,
+      "f1": 0.3162,
+      "selection_rate": 0.154,
+      "threshold": 0.2728,
+      "tp": 382,
+      "fn": 855,
+      "fp": 797,
+      "tn": 5621
+    },
+    {
+      "model": "prepublish_gbt_clean",
+      "label_es": "GBT d=3 (29 pre-pub limpios)",
+      "roc_auc": 0.6845,
+      "pr_auc": 0.2914,
+      "brier": 0.1276,
+      "ece": 0.0199,
+      "log_loss": 0.4144,
+      "precision": 0.3316,
+      "recall": 0.3153,
+      "fpr": 0.1225,
+      "f1": 0.3232,
+      "selection_rate": 0.1536,
+      "threshold": 0.2864,
+      "tp": 390,
+      "fn": 847,
+      "fp": 786,
+      "tn": 5632
+    },
+    {
+      "model": "retrospective_kw_leak_irls",
+      "label_es": "IRLS L2 (+12 kw_* fuga)",
+      "roc_auc": 0.713,
+      "pr_auc": 0.3261,
+      "brier": 0.1243,
+      "ece": 0.016,
+      "log_loss": 0.4038,
+      "precision": 0.3568,
+      "recall": 0.3314,
+      "fpr": 0.1151,
+      "f1": 0.3437,
+      "selection_rate": 0.1501,
+      "threshold": 0.2864,
+      "tp": 410,
+      "fn": 827,
+      "fp": 739,
+      "tn": 5679
+    },
+    {
+      "model": "retrospective_kw_leak_gbt",
+      "label_es": "GBT d=3 (+12 kw_* fuga)",
+      "roc_auc": 0.7316,
+      "pr_auc": 0.3437,
+      "brier": 0.122,
+      "ece": 0.0082,
+      "log_loss": 0.3953,
+      "precision": 0.3687,
+      "recall": 0.4107,
+      "fpr": 0.1356,
+      "f1": 0.3885,
+      "selection_rate": 0.18,
+      "threshold": 0.2864,
+      "tp": 508,
+      "fn": 729,
+      "fp": 870,
+      "tn": 5548
+    }
+  ],
+  "delta_roc_kw_leak": 0.0471,
+  "delta_pr_kw_leak": 0.0523,
+  "calibration_comparison": {
+    "gbt_uncalibrated": {
+      "roc_auc": 0.6845,
+      "pr_auc": 0.2914,
+      "brier": 0.1293,
+      "ece": 0.0433,
+      "log_loss": 0.4216,
+      "precision": 0.3281,
+      "recall": 0.3201,
+      "fpr": 0.1264,
+      "f1": 0.3241,
+      "selection_rate": 0.1577,
+      "threshold": 0.2864,
+      "tp": 396,
+      "fn": 841,
+      "fp": 811,
+      "tn": 5607
+    },
+    "gbt_platt": {
+      "roc_auc": 0.6845,
+      "pr_auc": 0.2914,
+      "brier": 0.1276,
+      "ece": 0.0199,
+      "log_loss": 0.4144,
+      "precision": 0.3316,
+      "recall": 0.3153,
+      "fpr": 0.1225,
+      "f1": 0.3232,
+      "selection_rate": 0.1536,
+      "threshold": 0.2864,
+      "tp": 390,
+      "fn": 847,
+      "fp": 786,
+      "tn": 5632
+    },
+    "gbt_pava": {
+      "roc_auc": 0.6845,
+      "pr_auc": 0.2914,
+      "brier": 0.128,
+      "ece": 0.0196,
+      "log_loss": 0.4154,
+      "precision": 0.3111,
+      "recall": 0.3767,
+      "fpr": 0.1608,
+      "f1": 0.3408,
+      "selection_rate": 0.1957,
+      "threshold": 0.2864,
+      "tp": 466,
+      "fn": 771,
+      "fp": 1032,
+      "tn": 5386
+    }
+  },
+  "random_vs_chrono": {
+    "prepublish_clean_gbt": {
+      "random_roc": 0.6743,
+      "chrono_roc": 0.6915,
+      "roc_inflation": -0.0171,
+      "random_pr": 0.329,
+      "chrono_pr": 0.3006,
+      "pr_inflation": 0.0285
+    },
+    "retrospective_kw_gbt": {
+      "random_roc": 0.7164,
+      "chrono_roc": 0.7321,
+      "roc_inflation": -0.0158,
+      "random_pr": 0.378,
+      "chrono_pr": 0.3471,
+      "pr_inflation": 0.0309
+    }
+  },
+  "expanding_backtest": [
+    {
+      "model": "clickbait_sentiment_rule",
+      "label_es": "Regla Clickbait / Sent.",
+      "n_folds": 4,
+      "roc_mean": 0.5524,
+      "roc_std": 0.0059,
+      "pr_mean": 0.232,
+      "pr_std": 0.0367,
+      "fold_rocs": [
+        0.551,
+        0.5458,
+        0.562,
+        0.551
+      ]
+    },
+    {
+      "model": "prepublish_irls_clean",
+      "label_es": "IRLS limpio (29 pre-pub)",
+      "n_folds": 4,
+      "roc_mean": 0.6621,
+      "roc_std": 0.0266,
+      "pr_mean": 0.3112,
+      "pr_std": 0.0166,
+      "fold_rocs": [
+        0.6213,
+        0.6589,
+        0.6939,
+        0.6743
+      ]
+    },
+    {
+      "model": "prepublish_gbt_clean",
+      "label_es": "GBT limpio (29 pre-pub)",
+      "n_folds": 4,
+      "roc_mean": 0.675,
+      "roc_std": 0.0235,
+      "pr_mean": 0.326,
+      "pr_std": 0.0197,
+      "fold_rocs": [
+        0.6417,
+        0.6651,
+        0.703,
+        0.69
+      ]
+    },
+    {
+      "model": "retrospective_kw_leak_gbt",
+      "label_es": "GBT fuga kw_* (41 cols)",
+      "n_folds": 4,
+      "roc_mean": 0.7162,
+      "roc_std": 0.022,
+      "pr_mean": 0.3729,
+      "pr_std": 0.0213,
+      "fold_rocs": [
+        0.686,
+        0.7054,
+        0.7422,
+        0.7314
+      ]
+    }
+  ],
+  "hard_to_soft_shift": {
+    "n_hard_train": 21728,
+    "hard_viral_rate_pct": 16.44,
+    "n_soft_cal": 3747,
+    "n_soft_eval": 7496,
+    "soft_viral_rate_pct": 20.12,
+    "frozen_model": {
+      "roc_auc": 0.5733,
+      "pr_auc": 0.2547,
+      "brier": 0.1612,
+      "ece": 0.0411,
+      "log_loss": 0.5029,
+      "precision": 0.2332,
+      "recall": 0.6333,
+      "fpr": 0.5244,
+      "f1": 0.3409,
+      "selection_rate": 0.5463,
+      "threshold": 0.2,
+      "tp": 955,
+      "fn": 553,
+      "fp": 3140,
+      "tn": 2848
+    },
+    "platt_recalibrated": {
+      "roc_auc": 0.5733,
+      "pr_auc": 0.2547,
+      "brier": 0.1599,
+      "ece": 0.0198,
+      "log_loss": 0.4996,
+      "precision": 0.2084,
+      "recall": 0.8733,
+      "fpr": 0.8355,
+      "f1": 0.3365,
+      "selection_rate": 0.8431,
+      "threshold": 0.2,
+      "tp": 1317,
+      "fn": 191,
+      "fp": 5003,
+      "tn": 985
+    },
+    "ece_reduction_pct": 51.8
+  },
+  "conformal": {
+    "alpha": 0.1,
+    "marginal": {
+      "method": "marginal_split",
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "global_coverage": 0.9073,
+      "nonviral_y0_coverage": 1.0,
+      "viral_y1_coverage": 0.426,
+      "auto_skip_count": 5872,
+      "auto_boost_count": 0,
+      "editorial_hitl_count": 1783,
+      "editorial_hitl_pct": 23.29,
+      "empty_set_count": 0,
+      "quantiles": {
+        "q_global": 0.7537
+      }
+    },
+    "mondrian": {
+      "method": "mondrian_split",
+      "alpha": 0.1,
+      "target_coverage": 0.9,
+      "global_coverage": 0.9237,
+      "nonviral_y0_coverage": 0.9311,
+      "viral_y1_coverage": 0.8852,
+      "auto_skip_count": 2224,
+      "auto_boost_count": 683,
+      "editorial_hitl_count": 4748,
+      "editorial_hitl_pct": 62.02,
+      "empty_set_count": 0,
+      "quantiles": {
+        "q0_nonviral": 0.3324,
+        "q1_viral": 0.8876
+      }
+    },
+    "quantiles_mondrian": {
+      "q0_nonviral": 0.3324,
+      "q1_viral": 0.8876
+    },
+    "viral_coverage_gain_pp": 45.9
+  },
+  "media_economics": {
+    "n_test_articles": 7655,
+    "n_viral_test": 1237,
+    "assumptions": {
+      "boost_cost_eur": 25.0,
+      "viral_revenue_eur": 180.0,
+      "nonviral_revenue_eur": 15.0,
+      "hitl_check_eur": 8.0,
+      "hitl_catch_rate": 0.55,
+      "hitl_false_boost_rate": 0.25,
+      "note": "Illustrative paid-promotion unit economics for pedagogical comparison only."
+    },
+    "policies": [
+      {
+        "policy": "random_20",
+        "label_es": "Aleatorio (20%)",
+        "deployable": true,
+        "auto_boosted": 1531,
+        "hitl_reviewed": 0,
+        "effective_promoted": 1531.0,
+        "effective_viral_hits": 246.0,
+        "precision_pct": 16.1,
+        "revenue_eur": 63555.0,
+        "cost_eur": 38275.0,
+        "net_profit_eur": 25280.0,
+        "delta_vs_random_eur": 0.0
+      },
+      {
+        "policy": "clickbait_top20",
+        "label_es": "Regla Clickbait Top-20%",
+        "deployable": true,
+        "auto_boosted": 1531,
+        "hitl_reviewed": 0,
+        "effective_promoted": 1531.0,
+        "effective_viral_hits": 299.0,
+        "precision_pct": 19.5,
+        "revenue_eur": 72300.0,
+        "cost_eur": 38275.0,
+        "net_profit_eur": 34025.0,
+        "delta_vs_random_eur": 8745.0
+      },
+      {
+        "policy": "irls_clean_top20",
+        "label_es": "IRLS limpio Top-20%",
+        "deployable": true,
+        "auto_boosted": 1531,
+        "hitl_reviewed": 0,
+        "effective_promoted": 1531.0,
+        "effective_viral_hits": 465.0,
+        "precision_pct": 30.4,
+        "revenue_eur": 99690.0,
+        "cost_eur": 38275.0,
+        "net_profit_eur": 61415.0,
+        "delta_vs_random_eur": 36135.0
+      },
+      {
+        "policy": "gbt_clean_top20",
+        "label_es": "GBT limpio Top-20%",
+        "deployable": true,
+        "auto_boosted": 1531,
+        "hitl_reviewed": 0,
+        "effective_promoted": 1531.0,
+        "effective_viral_hits": 471.0,
+        "precision_pct": 30.8,
+        "revenue_eur": 100680.0,
+        "cost_eur": 38275.0,
+        "net_profit_eur": 62405.0,
+        "delta_vs_random_eur": 37125.0
+      },
+      {
+        "policy": "mondrian_hitl_90",
+        "label_es": "Mondrian 90% + HITL",
+        "deployable": true,
+        "auto_boosted": 683,
+        "hitl_reviewed": 4748,
+        "effective_promoted": 2126.2,
+        "effective_viral_hits": 710.7,
+        "precision_pct": 33.4,
+        "revenue_eur": 149158.0,
+        "cost_eur": 91139.0,
+        "net_profit_eur": 58020.0,
+        "delta_vs_random_eur": 32740.0
+      },
+      {
+        "policy": "retro_leak_top20",
+        "label_es": "Fuga kw_* Top-20% (irreal)",
+        "deployable": false,
+        "auto_boosted": 1531,
+        "hitl_reviewed": 0,
+        "effective_promoted": 1531.0,
+        "effective_viral_hits": 544.0,
+        "precision_pct": 35.5,
+        "revenue_eur": 112725.0,
+        "cost_eur": 38275.0,
+        "net_profit_eur": 74450.0,
+        "delta_vs_random_eur": 49170.0
+      }
+    ],
+    "budget_sweep": [
+      {
+        "budget_pct": 5,
+        "gbt_clean_net_eur": 20260.0,
+        "clickbait_net_eur": 10690.0,
+        "retro_leak_net_eur": 24220.0
+      },
+      {
+        "budget_pct": 10,
+        "gbt_clean_net_eur": 35735.0,
+        "clickbait_net_eur": 20225.0,
+        "retro_leak_net_eur": 44480.0
+      },
+      {
+        "budget_pct": 15,
+        "gbt_clean_net_eur": 51385.0,
+        "clickbait_net_eur": 27130.0,
+        "retro_leak_net_eur": 61285.0
+      },
+      {
+        "budget_pct": 20,
+        "gbt_clean_net_eur": 62405.0,
+        "clickbait_net_eur": 34025.0,
+        "retro_leak_net_eur": 74450.0
+      },
+      {
+        "budget_pct": 25,
+        "gbt_clean_net_eur": 73095.0,
+        "clickbait_net_eur": 43065.0,
+        "retro_leak_net_eur": 85965.0
+      },
+      {
+        "budget_pct": 30,
+        "gbt_clean_net_eur": 81650.0,
+        "clickbait_net_eur": 50465.0,
+        "retro_leak_net_eur": 93365.0
+      },
+      {
+        "budget_pct": 40,
+        "gbt_clean_net_eur": 95275.0,
+        "clickbait_net_eur": 61945.0,
+        "retro_leak_net_eur": 111115.0
+      },
+      {
+        "budget_pct": 50,
+        "gbt_clean_net_eur": 109230.0,
+        "clickbait_net_eur": 76065.0,
+        "retro_leak_net_eur": 122430.0
+      }
+    ]
+  },
+  "desk_audit": {
+    "global_threshold": 0.2864,
+    "target_cal_fpr_pct": 15.96,
+    "before_mitigation": {
+      "desks": [
+        {
+          "desk": "Lifestyle",
+          "n": 304,
+          "n_viral": 57,
+          "viral_rate_pct": 18.75,
+          "threshold": 0.2864,
+          "roc_auc": 0.5739,
+          "recall_pct": 50.88,
+          "fpr_pct": 34.82,
+          "selection_rate_pct": 37.83,
+          "ece": 0.096
+        },
+        {
+          "desk": "Entertainment",
+          "n": 1575,
+          "n_viral": 221,
+          "viral_rate_pct": 14.03,
+          "threshold": 0.2864,
+          "roc_auc": 0.5836,
+          "recall_pct": 7.24,
+          "fpr_pct": 5.76,
+          "selection_rate_pct": 5.97,
+          "ece": 0.0309
+        },
+        {
+          "desk": "Business",
+          "n": 1002,
+          "n_viral": 148,
+          "viral_rate_pct": 14.77,
+          "threshold": 0.2864,
+          "roc_auc": 0.6678,
+          "recall_pct": 20.27,
+          "fpr_pct": 7.96,
+          "selection_rate_pct": 9.78,
+          "ece": 0.0183
+        },
+        {
+          "desk": "Social Media",
+          "n": 217,
+          "n_viral": 46,
+          "viral_rate_pct": 21.2,
+          "threshold": 0.2864,
+          "roc_auc": 0.6581,
+          "recall_pct": 71.74,
+          "fpr_pct": 52.05,
+          "selection_rate_pct": 56.22,
+          "ece": 0.0964
+        },
+        {
+          "desk": "Tech",
+          "n": 1154,
+          "n_viral": 212,
+          "viral_rate_pct": 18.37,
+          "threshold": 0.2864,
+          "roc_auc": 0.638,
+          "recall_pct": 22.17,
+          "fpr_pct": 9.77,
+          "selection_rate_pct": 12.05,
+          "ece": 0.0208
+        },
+        {
+          "desk": "World",
+          "n": 2552,
+          "n_viral": 240,
+          "viral_rate_pct": 9.4,
+          "threshold": 0.2864,
+          "roc_auc": 0.6381,
+          "recall_pct": 8.33,
+          "fpr_pct": 2.25,
+          "selection_rate_pct": 2.82,
+          "ece": 0.0197
+        },
+        {
+          "desk": "Other",
+          "n": 851,
+          "n_viral": 313,
+          "viral_rate_pct": 36.78,
+          "threshold": 0.2864,
+          "roc_auc": 0.5638,
+          "recall_pct": 68.69,
+          "fpr_pct": 59.67,
+          "selection_rate_pct": 62.98,
+          "ece": 0.05
+        }
+      ],
+      "delta_fpr_pp": 57.42,
+      "delta_selection_pp": 60.16,
+      "global_recall_pct": 31.53,
+      "verdict": "FAIL"
+    },
+    "after_equal_fpr_mitigation": {
+      "desks": [
+        {
+          "desk": "Lifestyle",
+          "n": 304,
+          "n_viral": 57,
+          "viral_rate_pct": 18.75,
+          "threshold": 0.3933,
+          "roc_auc": 0.5739,
+          "recall_pct": 26.32,
+          "fpr_pct": 15.38,
+          "selection_rate_pct": 17.43,
+          "ece": 0.096
+        },
+        {
+          "desk": "Entertainment",
+          "n": 1575,
+          "n_viral": 221,
+          "viral_rate_pct": 14.03,
+          "threshold": 0.2163,
+          "roc_auc": 0.5836,
+          "recall_pct": 28.05,
+          "fpr_pct": 19.35,
+          "selection_rate_pct": 20.57,
+          "ece": 0.0309
+        },
+        {
+          "desk": "Business",
+          "n": 1002,
+          "n_viral": 148,
+          "viral_rate_pct": 14.77,
+          "threshold": 0.2187,
+          "roc_auc": 0.6678,
+          "recall_pct": 41.89,
+          "fpr_pct": 18.5,
+          "selection_rate_pct": 21.96,
+          "ece": 0.0183
+        },
+        {
+          "desk": "Social Media",
+          "n": 217,
+          "n_viral": 46,
+          "viral_rate_pct": 21.2,
+          "threshold": 0.3958,
+          "roc_auc": 0.6581,
+          "recall_pct": 32.61,
+          "fpr_pct": 12.87,
+          "selection_rate_pct": 17.05,
+          "ece": 0.0964
+        },
+        {
+          "desk": "Tech",
+          "n": 1154,
+          "n_viral": 212,
+          "viral_rate_pct": 18.37,
+          "threshold": 0.2553,
+          "roc_auc": 0.638,
+          "recall_pct": 33.49,
+          "fpr_pct": 17.83,
+          "selection_rate_pct": 20.71,
+          "ece": 0.0208
+        },
+        {
+          "desk": "World",
+          "n": 2552,
+          "n_viral": 240,
+          "viral_rate_pct": 9.4,
+          "threshold": 0.1571,
+          "roc_auc": 0.6381,
+          "recall_pct": 35.42,
+          "fpr_pct": 19.42,
+          "selection_rate_pct": 20.92,
+          "ece": 0.0197
+        },
+        {
+          "desk": "Other",
+          "n": 851,
+          "n_viral": 313,
+          "viral_rate_pct": 36.78,
+          "threshold": 0.399,
+          "roc_auc": 0.5638,
+          "recall_pct": 21.73,
+          "fpr_pct": 13.75,
+          "selection_rate_pct": 16.69,
+          "ece": 0.05
+        }
+      ],
+      "delta_fpr_pp": 6.55,
+      "delta_selection_pp": 5.27,
+      "global_recall_pct": 30.56,
+      "verdict": "REVIEW_REQUIRED"
+    }
+  },
+  "permutation_importance_clean": {
+    "n_eval": 4500,
+    "base_roc": 0.6887,
+    "base_pr": 0.2969,
+    "features": [
+      {
+        "feature": "LDA_02",
+        "label_es": "Tópico LDA 2",
+        "group": "LDA Topics",
+        "roc_drop_mean": 0.0407,
+        "roc_drop_std": 0.0026,
+        "pr_drop_mean": 0.0252
+      },
+      {
+        "feature": "LDA_03",
+        "label_es": "Tópico LDA 3",
+        "group": "LDA Topics",
+        "roc_drop_mean": 0.0181,
+        "roc_drop_std": 0.002,
+        "pr_drop_mean": 0.0267
+      },
+      {
+        "feature": "data_channel_is_entertainment",
+        "label_es": "Mesa Entertainment",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": 0.0149,
+        "roc_drop_std": 0.0012,
+        "pr_drop_mean": 0.0198
+      },
+      {
+        "feature": "is_weekend",
+        "label_es": "Publicación fin de semana",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": 0.0104,
+        "roc_drop_std": 0.0035,
+        "pr_drop_mean": 0.0062
+      },
+      {
+        "feature": "num_imgs",
+        "label_es": "Número de imágenes",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0084,
+        "roc_drop_std": 0.0014,
+        "pr_drop_mean": 0.0116
+      },
+      {
+        "feature": "num_videos",
+        "label_es": "Número de vídeos",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0079,
+        "roc_drop_std": 0.001,
+        "pr_drop_mean": 0.0003
+      },
+      {
+        "feature": "num_hrefs",
+        "label_es": "Enlaces externos",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0075,
+        "roc_drop_std": 0.0011,
+        "pr_drop_mean": 0.0163
+      },
+      {
+        "feature": "average_token_length",
+        "label_es": "Longitud media palabra",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0055,
+        "roc_drop_std": 0.0009,
+        "pr_drop_mean": 0.002
+      },
+      {
+        "feature": "global_subjectivity",
+        "label_es": "Subjetividad global texto",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": 0.0047,
+        "roc_drop_std": 0.0018,
+        "pr_drop_mean": 0.0037
+      },
+      {
+        "feature": "data_channel_is_socmed",
+        "label_es": "Mesa Social Media",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": 0.0043,
+        "roc_drop_std": 0.0008,
+        "pr_drop_mean": 0.0066
+      },
+      {
+        "feature": "data_channel_is_bus",
+        "label_es": "Mesa Business",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": 0.0041,
+        "roc_drop_std": 0.0019,
+        "pr_drop_mean": 0.0036
+      },
+      {
+        "feature": "n_unique_tokens",
+        "label_es": "Tasa palabras únicas",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0034,
+        "roc_drop_std": 0.0006,
+        "pr_drop_mean": 0.0005
+      },
+      {
+        "feature": "LDA_00",
+        "label_es": "Tópico LDA 0",
+        "group": "LDA Topics",
+        "roc_drop_mean": 0.0031,
+        "roc_drop_std": 0.0011,
+        "pr_drop_mean": 0.0039
+      },
+      {
+        "feature": "n_tokens_content",
+        "label_es": "Palabras en el cuerpo",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0026,
+        "roc_drop_std": 0.0014,
+        "pr_drop_mean": 0.0032
+      },
+      {
+        "feature": "num_self_hrefs",
+        "label_es": "Enlaces internos Mashable",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0025,
+        "roc_drop_std": 0.001,
+        "pr_drop_mean": 0.0014
+      },
+      {
+        "feature": "data_channel_is_world",
+        "label_es": "Mesa World",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": 0.0019,
+        "roc_drop_std": 0.0009,
+        "pr_drop_mean": 0.0013
+      },
+      {
+        "feature": "LDA_04",
+        "label_es": "Tópico LDA 4",
+        "group": "LDA Topics",
+        "roc_drop_mean": 0.001,
+        "roc_drop_std": 0.0007,
+        "pr_drop_mean": 0.001
+      },
+      {
+        "feature": "global_rate_negative_words",
+        "label_es": "Tasa palabras negativas",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": 0.0008,
+        "roc_drop_std": 0.0006,
+        "pr_drop_mean": 0.0002
+      },
+      {
+        "feature": "abs_title_sentiment_polarity",
+        "label_es": "Intensidad polaridad titular",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": 0.0004,
+        "roc_drop_std": 0.0006,
+        "pr_drop_mean": -0.001
+      },
+      {
+        "feature": "LDA_01",
+        "label_es": "Tópico LDA 1",
+        "group": "LDA Topics",
+        "roc_drop_mean": 0.0001,
+        "roc_drop_std": 0.0009,
+        "pr_drop_mean": -0.0009
+      },
+      {
+        "feature": "data_channel_is_lifestyle",
+        "label_es": "Mesa Lifestyle",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": 0.0001,
+        "roc_drop_std": 0.0,
+        "pr_drop_mean": 0.0001
+      },
+      {
+        "feature": "n_tokens_title",
+        "label_es": "Palabras en el titular",
+        "group": "Structure & Media",
+        "roc_drop_mean": 0.0,
+        "roc_drop_std": 0.0004,
+        "pr_drop_mean": 0.0007
+      },
+      {
+        "feature": "num_keywords",
+        "label_es": "Número de keywords",
+        "group": "Structure & Media",
+        "roc_drop_mean": -0.0,
+        "roc_drop_std": 0.0001,
+        "pr_drop_mean": 0.0
+      },
+      {
+        "feature": "title_sentiment_polarity",
+        "label_es": "Polaridad titular",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": -0.0,
+        "roc_drop_std": 0.0004,
+        "pr_drop_mean": -0.0023
+      },
+      {
+        "feature": "data_channel_is_tech",
+        "label_es": "Mesa Tech",
+        "group": "Desk & Schedule",
+        "roc_drop_mean": -0.0,
+        "roc_drop_std": 0.0008,
+        "pr_drop_mean": -0.0001
+      },
+      {
+        "feature": "global_rate_positive_words",
+        "label_es": "Tasa palabras positivas",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": -0.0002,
+        "roc_drop_std": 0.0003,
+        "pr_drop_mean": 0.0011
+      },
+      {
+        "feature": "title_subjectivity",
+        "label_es": "Subjetividad titular",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": -0.0002,
+        "roc_drop_std": 0.0005,
+        "pr_drop_mean": 0.0036
+      },
+      {
+        "feature": "global_sentiment_polarity",
+        "label_es": "Polaridad global texto",
+        "group": "NLP Sentiment",
+        "roc_drop_mean": -0.0005,
+        "roc_drop_std": 0.0005,
+        "pr_drop_mean": -0.0012
+      },
+      {
+        "feature": "n_non_stop_unique_tokens",
+        "label_es": "Únicas sin stopwords",
+        "group": "Structure & Media",
+        "roc_drop_mean": -0.0006,
+        "roc_drop_std": 0.0003,
+        "pr_drop_mean": -0.0005
+      }
+    ]
+  },
+  "permutation_importance_leak_top5": [
+    {
+      "feature": "kw_avg_avg",
+      "label_es": "KW shares media-media (fuga)",
+      "group": "Retrospective / Leak",
+      "roc_drop_mean": 0.0472,
+      "roc_drop_std": 0.0019,
+      "pr_drop_mean": 0.0591
+    },
+    {
+      "feature": "self_reference_avg_sharess",
+      "label_es": "Auto-enlace media shares (fuga)",
+      "group": "Retrospective / Leak",
+      "roc_drop_mean": 0.0104,
+      "roc_drop_std": 0.0014,
+      "pr_drop_mean": 0.0198
+    },
+    {
+      "feature": "num_videos",
+      "label_es": "Número de vídeos",
+      "group": "Retrospective / Leak",
+      "roc_drop_mean": 0.0047,
+      "roc_drop_std": 0.001,
+      "pr_drop_mean": 0.0035
+    },
+    {
+      "feature": "LDA_02",
+      "label_es": "Tópico LDA 2",
+      "group": "Retrospective / Leak",
+      "roc_drop_mean": 0.0047,
+      "roc_drop_std": 0.0004,
+      "pr_drop_mean": 0.0059
+    },
+    {
+      "feature": "kw_max_avg",
+      "label_es": "KW shares máx-media (hist.)",
+      "group": "Retrospective / Leak",
+      "roc_drop_mean": 0.0041,
+      "roc_drop_std": 0.0014,
+      "pr_drop_mean": 0.0022
+    }
+  ],
+  "example_article_explanation": {
+    "row_id": 31241,
+    "editorial_desk": "Social Media",
+    "actual_shares": 9000,
+    "explanation": {
+      "base_log_odds": -1.35021,
+      "raw_logit": -0.78426,
+      "viral_probability": 0.3134,
+      "viral_pct": 31.34,
+      "mondrian_zone": "EDITORIAL_HITL",
+      "contributions": [
+        {
+          "feature": "global_subjectivity",
+          "label_es": "Subjetividad global texto",
+          "group": "NLP Sentiment",
+          "raw_value": 0.5963,
+          "contribution_log_odds": 0.2135
+        },
+        {
+          "feature": "LDA_00",
+          "label_es": "Tópico LDA 0",
+          "group": "LDA Topics",
+          "raw_value": 0.5339,
+          "contribution_log_odds": 0.20368
+        },
+        {
+          "feature": "data_channel_is_bus",
+          "label_es": "Mesa Business",
+          "group": "Desk & Schedule",
+          "raw_value": 0.0,
+          "contribution_log_odds": 0.14355
+        },
+        {
+          "feature": "data_channel_is_socmed",
+          "label_es": "Mesa Social Media",
+          "group": "Desk & Schedule",
+          "raw_value": 1.0,
+          "contribution_log_odds": 0.13476
+        },
+        {
+          "feature": "n_non_stop_unique_tokens",
+          "label_es": "Únicas sin stopwords",
+          "group": "Structure & Media",
+          "raw_value": 0.8611,
+          "contribution_log_odds": 0.13247
+        },
+        {
+          "feature": "global_sentiment_polarity",
+          "label_es": "Polaridad global texto",
+          "group": "NLP Sentiment",
+          "raw_value": 0.278,
+          "contribution_log_odds": -0.1272
+        },
+        {
+          "feature": "n_unique_tokens",
+          "label_es": "Tasa palabras únicas",
+          "group": "Structure & Media",
+          "raw_value": 0.6482,
+          "contribution_log_odds": -0.11968
+        },
+        {
+          "feature": "num_self_hrefs",
+          "label_es": "Enlaces internos Mashable",
+          "group": "Structure & Media",
+          "raw_value": 7.0,
+          "contribution_log_odds": -0.09908
+        },
+        {
+          "feature": "data_channel_is_entertainment",
+          "label_es": "Mesa Entertainment",
+          "group": "Desk & Schedule",
+          "raw_value": 0.0,
+          "contribution_log_odds": 0.09633
+        },
+        {
+          "feature": "data_channel_is_world",
+          "label_es": "Mesa World",
+          "group": "Desk & Schedule",
+          "raw_value": 0.0,
+          "contribution_log_odds": 0.06774
+        },
+        {
+          "feature": "num_videos",
+          "label_es": "Número de vídeos",
+          "group": "Structure & Media",
+          "raw_value": 1.0,
+          "contribution_log_odds": 0.05739
+        },
+        {
+          "feature": "is_weekend",
+          "label_es": "Publicación fin de semana",
+          "group": "Desk & Schedule",
+          "raw_value": 0.0,
+          "contribution_log_odds": -0.05521
+        },
+        {
+          "feature": "LDA_03",
+          "label_es": "Tópico LDA 3",
+          "group": "LDA Topics",
+          "raw_value": 0.0336,
+          "contribution_log_odds": -0.03777
+        },
+        {
+          "feature": "LDA_02",
+          "label_es": "Tópico LDA 2",
+          "group": "LDA Topics",
+          "raw_value": 0.2309,
+          "contribution_log_odds": -0.02973
+        },
+        {
+          "feature": "n_tokens_content",
+          "label_es": "Palabras en el cuerpo",
+          "group": "Structure & Media",
+          "raw_value": 258.0,
+          "contribution_log_odds": 0.02621
+        },
+        {
+          "feature": "num_imgs",
+          "label_es": "Número de imágenes",
+          "group": "Structure & Media",
+          "raw_value": 1.0,
+          "contribution_log_odds": -0.025
+        },
+        {
+          "feature": "title_subjectivity",
+          "label_es": "Subjetividad titular",
+          "group": "NLP Sentiment",
+          "raw_value": 0.0,
+          "contribution_log_odds": -0.02421
+        },
+        {
+          "feature": "average_token_length",
+          "label_es": "Longitud media palabra",
+          "group": "Structure & Media",
+          "raw_value": 4.4109,
+          "contribution_log_odds": 0.02234
+        },
+        {
+          "feature": "num_keywords",
+          "label_es": "Número de keywords",
+          "group": "Structure & Media",
+          "raw_value": 6.0,
+          "contribution_log_odds": -0.02047
+        },
+        {
+          "feature": "num_hrefs",
+          "label_es": "Enlaces externos",
+          "group": "Structure & Media",
+          "raw_value": 7.0,
+          "contribution_log_odds": -0.01631
+        },
+        {
+          "feature": "global_rate_negative_words",
+          "label_es": "Tasa palabras negativas",
+          "group": "NLP Sentiment",
+          "raw_value": 0.0116,
+          "contribution_log_odds": 0.01614
+        },
+        {
+          "feature": "data_channel_is_lifestyle",
+          "label_es": "Mesa Lifestyle",
+          "group": "Desk & Schedule",
+          "raw_value": 0.0,
+          "contribution_log_odds": 0.01376
+        },
+        {
+          "feature": "title_sentiment_polarity",
+          "label_es": "Polaridad titular",
+          "group": "NLP Sentiment",
+          "raw_value": 0.0,
+          "contribution_log_odds": -0.01367
+        },
+        {
+          "feature": "data_channel_is_tech",
+          "label_es": "Mesa Tech",
+          "group": "Desk & Schedule",
+          "raw_value": 0.0,
+          "contribution_log_odds": 0.01196
+        },
+        {
+          "feature": "global_rate_positive_words",
+          "label_es": "Tasa palabras positivas",
+          "group": "NLP Sentiment",
+          "raw_value": 0.062,
+          "contribution_log_odds": -0.0109
+        },
+        {
+          "feature": "LDA_04",
+          "label_es": "Tópico LDA 4",
+          "group": "LDA Topics",
+          "raw_value": 0.1683,
+          "contribution_log_odds": 0.01044
+        },
+        {
+          "feature": "n_tokens_title",
+          "label_es": "Palabras en el titular",
+          "group": "Structure & Media",
+          "raw_value": 8.0,
+          "contribution_log_odds": 0.00946
+        },
+        {
+          "feature": "abs_title_sentiment_polarity",
+          "label_es": "Intensidad polaridad titular",
+          "group": "NLP Sentiment",
+          "raw_value": 0.0,
+          "contribution_log_odds": -0.00761
+        },
+        {
+          "feature": "LDA_01",
+          "label_es": "Tópico LDA 1",
+          "group": "LDA Topics",
+          "raw_value": 0.0334,
+          "contribution_log_odds": -0.00695
+        }
+      ]
+    }
+  },
+  "editorial_recourse": {
+    "band_low_pct": 14.0,
+    "target_boost_pct": 28.0,
+    "n_borderline": 4400,
+    "n_1step_boostable": 1545,
+    "n_2step_boostable": 528,
+    "n_content_ceiling": 2327,
+    "boostable_pct": 47.1,
+    "one_step_pct": 35.1,
+    "two_step_pct": 12.0,
+    "ceiling_pct": 52.9
+  },
+  "sqlite_ledger_rows": 65,
+  "sqlite_ledger_valid": true,
+  "sqlite_ledger_head": "d41de680ae4825c484cbe95f7811ec657b86e7210a17190399786875ff3e5f26"
+}

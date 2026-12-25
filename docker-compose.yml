@@ -1,0 +1,7 @@
+services:
+  media-ai-api:
+    build: .
+    container_name: media-virality-ai-governance-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
